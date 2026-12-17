@@ -1,0 +1,116 @@
+{
+  "pixels": [
+    {
+      "label": "neutral-center",
+      "px": 652,
+      "py": 41,
+      "hit": true,
+      "ref_8bit": [
+        161.9,
+        138.2,
+        107.7
+      ],
+      "baked_8bit": [
+        150.2,
+        128.0,
+        102.2
+      ],
+      "face": 3,
+      "uv": [
+        0.23465,
+        0.48251
+      ],
+      "atlas_8bit": [
+        233.6,
+        228.1,
+        219.7
+      ],
+      "ref_bak_delta": 11.69,
+      "atlas_bak_delta": 117.56
+    },
+    {
+      "label": "control-mid-left",
+      "px": 650,
+      "py": 540,
+      "hit": true,
+      "ref_8bit": [
+        232.6,
+        235.6,
+        230.6
+      ],
+      "baked_8bit": [
+        225.5,
+        226.5,
+        219.2
+      ],
+      "face": 3,
+      "uv": [
+        0.0985,
+        0.61329
+      ],
+      "atlas_8bit": [
+        241.8,
+        237.0,
+        229.1
+      ],
+      "ref_bak_delta": 11.42,
+      "atlas_bak_delta": 16.28
+    },
+    {
+      "label": "interior-center",
+      "px": 998,
+      "py": 626,
+      "hit": true,
+      "ref_8bit": [
+        114.1,
+        138.2,
+        129.0
+      ],
+      "baked_8bit": [
+        112.9,
+        136.2,
+        126.9
+      ],
+      "face": 3,
+      "uv": [
+        0.21689,
+        0.58106
+      ],
+      "atlas_8bit": [
+        240.4,
+        235.6,
+        227.1
+      ],
+      "ref_bak_delta": 2.15,
+      "atlas_bak_delta": 127.52
+    },
+    {
+      "label": "interior-corner",
+      "px": 1022,
+      "py": 650,
+      "hit": true,
+      "ref_8bit": [
+        109.0,
+        121.3,
+        115.3
+      ],
+      "baked_8bit": [
+        107.7,
+        119.0,
+        112.9
+      ],
+      "face": 3,
+      "uv": [
+        0.21972,
+        0.58534
+      ],
+      "atlas_8bit": [
+        241.3,
+        236.5,
+        228.1
+      ],
+      "ref_bak_delta": 2.48,
+      "atlas_bak_delta": 133.65
+    }
+  ]
+}

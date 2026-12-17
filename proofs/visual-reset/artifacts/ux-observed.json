@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "observedAt": "2026-10-18T09:21:41.938Z",
+  "origin": "http://127.0.0.1:5244/",
+  "checks": [
+    {
+      "id": "U1",
+      "name": "imported GLB room is primary when the loader is ready",
+      "passed": true,
+      "measured": "root=true meshCount=242 CRT_Case_Main=true"
+    },
+    {
+      "id": "U2",
+      "name": "room badge carries coherent one-step ENTER DESKTOP subtitle, no fixture feed",
+      "passed": true,
+      "measured": "subtitle=\"🌴BREEZE-OS '94 : CARIBBEAN HOME OFFICEENTER DESKTOP to start BreezeOS · 3D ROOM in the taskbar returns hereENTER DESKTOP\""
+    },
+    {
+      "id": "U3",
+      "name": "desktop opens and the window chrome is readable (titlebar + menu strip)",
+      "passed": true,
+      "measured": "titlebar=\"Beszel HW Monitor & Hermes SRE[FIXTURE]\" menu=\"FileEditViewHelp\""
+    },
+    {
+      "id": "U4",
+      "name": "3D ROOM tray button returns to the room",
+      "passed": true,
+      "measured": "room badge visible again"
+    },
+    {
+      "id": "U5",
+      "name": "CRT focus surface (fallback) is a boot screen with one ENTER DESKTOP + one RETURN TO ROOM, no picker",
+      "passed": true,
+      "measured": "bootline=\"► BREEZEOS DESKTOP ◄\" enter=1 return=1 picker=0 forbidden=[]"
+    },
+    {
+      "id": "U5b",
+      "name": "Escape returns from the CRT surface to the room",
+      "passed": true,
+      "measured": "overlay detached"
+    },
+    {
+      "id": "U6",
+      "name": "zero page errors across the whole run",
+      "passed": true,
+      "measured": "none"
+    }
+  ],
+  "screenshots": {
+    "ux-room-imported.png": {
+      "width": 1440,
+      "height": 900,
+      "distinctBuckets": 1094,
+      "meanRgb": 143
+    },
+    "ux-desktop.png": {
+      "width": 1440,
+      "height": 900,
+      "distinctBuckets": 4115,
+      "meanRgb": 79
+    },
+    "ux-crt-focus-fallback.png": {
+      "width": 1440,
+      "height": 900,
+      "distinctBuckets": 1203,
+      "meanRgb": 73
+    }
+  },
+  "pageErrors": []
+}

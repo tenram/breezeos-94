@@ -1,0 +1,311 @@
+{
+  "assets": [
+    {
+      "id": "atlas-floor",
+      "kind": "texture",
+      "locator": "atlas_floor.png",
+      "provenance": "BreezeOS-94 Blender source assets/blender/breezeos94_phase1_scene.py (material M_WoodFloor, static static-daylight COMBINED bake, Cycles CPU, 32 samples, viewTransform Standard)",
+      "rights": "project-internal procedural original \u2014 BreezeOS-94",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "orientation": null,
+      "materials": [
+        {
+          "materialName": "M_WoodFloor",
+          "binding": "unlit-baked",
+          "atlas": "atlas_floor.png",
+          "atlasSize": {
+            "widthPx": 2048,
+            "heightPx": 2048
+          },
+          "textureSet": "TEXCOORD_0",
+          "channels": {
+            "color": "sRGB"
+          },
+          "illumination": "static-baked"
+        }
+      ],
+      "dependencies": [
+        "breezeos94_manifest.json"
+      ],
+      "exportSettings": {
+        "engine": "CYCLES",
+        "device": "CPU",
+        "bakeType": "COMBINED",
+        "bakeSamples": "32",
+        "viewTransform": "Standard",
+        "pixelFormat": "PNG sRGB",
+        "textureSet": "TEXCOORD_0",
+        "lighting": "fixed Caribbean afternoon daylight"
+      },
+      "anchors": [],
+      "variants": [
+        "production-bake"
+      ]
+    },
+    {
+      "id": "atlas-walls",
+      "kind": "texture",
+      "locator": "atlas_walls.png",
+      "provenance": "BreezeOS-94 Blender source assets/blender/breezeos94_phase1_scene.py (material M_CreamStucco, static static-daylight COMBINED bake, Cycles CPU, 32 samples, viewTransform Standard)",
+      "rights": "project-internal procedural original \u2014 BreezeOS-94",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "orientation": null,
+      "materials": [
+        {
+          "materialName": "M_CreamStucco",
+          "binding": "unlit-baked",
+          "atlas": "atlas_walls.png",
+          "atlasSize": {
+            "widthPx": 2048,
+            "heightPx": 2048
+          },
+          "textureSet": "TEXCOORD_0",
+          "channels": {
+            "color": "sRGB"
+          },
+          "illumination": "static-baked"
+        }
+      ],
+      "dependencies": [
+        "breezeos94_manifest.json"
+      ],
+      "exportSettings": {
+        "engine": "CYCLES",
+        "device": "CPU",
+        "bakeType": "COMBINED",
+        "bakeSamples": "32",
+        "viewTransform": "Standard",
+        "pixelFormat": "PNG sRGB",
+        "textureSet": "TEXCOORD_0",
+        "lighting": "fixed Caribbean afternoon daylight"
+      },
+      "anchors": [],
+      "variants": [
+        "production-bake"
+      ]
+    },
+    {
+      "id": "atlas-backdrop",
+      "kind": "texture",
+      "locator": "atlas_backdrop.png",
+      "provenance": "BreezeOS-94 Blender source assets/blender/breezeos94_phase1_scene.py (material M_OceanSkyBackdrop, static static-daylight COMBINED bake, Cycles CPU, 32 samples, viewTransform Standard)",
+      "rights": "project-internal procedural original \u2014 BreezeOS-94",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "orientation": null,
+      "materials": [
+        {
+          "materialName": "M_OceanSkyBackdrop",
+          "binding": "unlit-baked",
+          "atlas": "atlas_backdrop.png",
+          "atlasSize": {
+            "widthPx": 2048,
+            "heightPx": 2048
+          },
+          "textureSet": "TEXCOORD_0",
+          "channels": {
+            "color": "sRGB"
+          },
+          "illumination": "static-baked"
+        }
+      ],
+      "dependencies": [
+        "breezeos94_manifest.json"
+      ],
+      "exportSettings": {
+        "engine": "CYCLES",
+        "device": "CPU",
+        "bakeType": "COMBINED",
+        "bakeSamples": "32",
+        "viewTransform": "Standard",
+        "pixelFormat": "PNG sRGB",
+        "textureSet": "TEXCOORD_0",
+        "lighting": "fixed Caribbean afternoon daylight"
+      },
+      "anchors": [],
+      "variants": [
+        "production-bake"
+      ]
+    },
+    {
+      "id": "atlas-teak",
+      "kind": "texture",
+      "locator": "atlas_teak.png",
+      "provenance": "BreezeOS-94 Blender source assets/blender/breezeos94_phase1_scene.py (material M_TeakWood, static static-daylight COMBINED bake, Cycles CPU, 32 samples, viewTransform Standard)",
+      "rights": "project-internal procedural original \u2014 BreezeOS-94",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "orientation": null,
+      "materials": [
+        {
+          "materialName": "M_TeakWood",
+          "binding": "unlit-baked",
+          "atlas": "atlas_teak.png",
+          "atlasSize": {
+            "widthPx": 2048,
+            "heightPx": 2048
+          },
+          "textureSet": "TEXCOORD_0",
+          "channels": {
+            "color": "sRGB"
+          },
+          "illumination": "static-baked"
+        }
+      ],
+      "dependencies": [
+        "breezeos94_manifest.json"
+      ],
+      "exportSettings": {
+        "engine": "CYCLES",
+        "device": "CPU",
+        "bakeType": "COMBINED",
+        "bakeSamples": "32",
+        "viewTransform": "Standard",
+        "pixelFormat": "PNG sRGB",
+        "textureSet": "TEXCOORD_0",
+        "lighting": "fixed Caribbean afternoon daylight"
+      },
+      "anchors": [],
+      "variants": [
+        "production-bake"
+      ]
+    },
+    {
+      "id": "atlas-shutters",
+      "kind": "texture",
+      "locator": "atlas_shutters.png",
+      "provenance": "BreezeOS-94 Blender source assets/blender/breezeos94_phase1_scene.py (material M_ShuttersWhite, static static-daylight COMBINED bake, Cycles CPU, 32 samples, viewTransform Standard)",
+      "rights": "project-internal procedural original \u2014 BreezeOS-94",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "orientation": null,
+      "materials": [
+        {
+          "materialName": "M_ShuttersWhite",
+          "binding": "unlit-baked",
+          "atlas": "atlas_shutters.png",
+          "atlasSize": {
+            "widthPx": 1024,
+            "heightPx": 1024
+          },
+          "textureSet": "TEXCOORD_0",
+          "channels": {
+            "color": "sRGB"
+          },
+          "illumination": "static-baked"
+        }
+      ],
+      "dependencies": [
+        "breezeos94_manifest.json"
+      ],
+      "exportSettings": {
+        "engine": "CYCLES",
+        "device": "CPU",
+        "bakeType": "COMBINED",
+        "bakeSamples": "32",
+        "viewTransform": "Standard",
+        "pixelFormat": "PNG sRGB",
+        "textureSet": "TEXCOORD_0",
+        "lighting": "fixed Caribbean afternoon daylight"
+      },
+      "anchors": [],
+      "variants": [
+        "production-bake"
+      ]
+    },
+    {
+      "id": "phase1-room",
+      "kind": "model",
+      "locator": "breezeos94_phase1.glb",
+      "provenance": "BreezeOS-94 Blender source assets/blender/breezeos94_phase1_scene.py exported via assets/blender/export_glb.py (glTF 2.0 GLB, room collections 01-04 + named CAM_OVERVIEW/CAM_CRT_FOCUS + anchor empties; lights excluded, browser re-lit)",
+      "rights": "project-internal procedural original \u2014 BreezeOS-94",
+      "dimensions": null,
+      "orientation": null,
+      "materials": [
+        {
+          "materialName": "M_RetroBeige",
+          "binding": "lit-live",
+          "textureSet": null,
+          "illumination": "scene-lights"
+        }
+      ],
+      "dependencies": [
+        "breezeos94_manifest.json"
+      ],
+      "exportSettings": {
+        "engine": "glTF 2.0",
+        "format": "GLB",
+        "cameras": "CAM_OVERVIEW,CAM_CRT_FOCUS",
+        "lights": "excluded",
+        "yup": "true"
+      },
+      "anchors": [
+        {
+          "id": "ANCHOR_ROOM",
+          "hotspotId": null,
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "localRotation": null
+        },
+        {
+          "id": "ANCHOR_CRT_MONITOR",
+          "hotspotId": "crt",
+          "localPosition": [
+            -0.08,
+            0.759,
+            -0.24
+          ],
+          "localRotation": null
+        },
+        {
+          "id": "ANCHOR_TEAK_DESK",
+          "hotspotId": null,
+          "localPosition": [
+            0.0,
+            0.0,
+            -0.2
+          ],
+          "localRotation": null
+        },
+        {
+          "id": "ANCHOR_486_TOWER",
+          "hotspotId": "tower",
+          "localPosition": [
+            0.54,
+            0.759,
+            -0.22
+          ],
+          "localRotation": null
+        },
+        {
+          "id": "ANCHOR_DOT_MATRIX_PRINTER",
+          "hotspotId": "printer",
+          "localPosition": [
+            -0.52,
+            0.759,
+            -0.18
+          ],
+          "localRotation": null
+        }
+      ],
+      "variants": [
+        "visual-reset"
+      ]
+    }
+  ]
+}

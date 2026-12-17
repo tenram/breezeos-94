@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+!.env.example
+test-results/
+.playwright-cli/
+.vite-dev.log
+.DS_Store
+__pycache__/
+*.pyc

@@ -1,0 +1,78 @@
+{
+  "assets": [
+    {
+      "id": "overview-render",
+      "kind": "texture",
+      "locator": "render_overview.png",
+      "provenance": "BreezeOS-94 Blender source assets/blender/breezeos94_phase1_scene.py (CAM_OVERVIEW, Cycles CPU, 64 samples, AgX)",
+      "rights": "project-internal procedural original \u2014 BreezeOS-94",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "orientation": null,
+      "materials": [
+        {
+          "materialName": "Window_Backdrop",
+          "binding": "lit-live",
+          "textureSet": null,
+          "illumination": "scene-lights"
+        }
+      ],
+      "dependencies": [
+        "breezeos94_manifest.json"
+      ],
+      "exportSettings": {
+        "engine": "CYCLES",
+        "samples": "64",
+        "device": "CPU",
+        "viewTransform": "Filmic",
+        "resolution": "1280x720",
+        "image_format": "PNG",
+        "camera": "CAM_OVERVIEW",
+        "lens_mm": "32.0"
+      },
+      "anchors": [],
+      "variants": [
+        "proof-720p"
+      ]
+    },
+    {
+      "id": "crt-focus-render",
+      "kind": "texture",
+      "locator": "render_crt_focus.png",
+      "provenance": "BreezeOS-94 Blender source assets/blender/breezeos94_phase1_scene.py (CAM_CRT_FOCUS, Cycles CPU, 64 samples, AgX)",
+      "rights": "project-internal procedural original \u2014 BreezeOS-94",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "orientation": null,
+      "materials": [
+        {
+          "materialName": "CRT_Screen",
+          "binding": "lit-live",
+          "textureSet": null,
+          "illumination": "scene-lights"
+        }
+      ],
+      "dependencies": [
+        "breezeos94_manifest.json"
+      ],
+      "exportSettings": {
+        "engine": "CYCLES",
+        "samples": "64",
+        "device": "CPU",
+        "viewTransform": "Filmic",
+        "resolution": "1280x720",
+        "image_format": "PNG",
+        "camera": "CAM_CRT_FOCUS",
+        "lens_mm": "58.0"
+      },
+      "anchors": [],
+      "variants": [
+        "proof-720p"
+      ]
+    }
+  ]
+}

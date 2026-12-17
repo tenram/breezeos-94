@@ -1,0 +1,12 @@
+{
+  "painted": {
+    "ok": true,
+    "oldType": "MeshBasicMaterial",
+    "newType": "MeshBasicMaterial",
+    "color": "ff00ff"
+  },
+  "res": {
+    "n": 0,
+    "box": null
+  }
+}

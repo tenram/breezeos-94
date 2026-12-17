@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "observedAt": "2026-11-07T14:26:52.012Z",
+  "loaderPath": "planBakedAtlasLoading + resolveAssetUrl + TextureLoader (sRGB)",
+  "browser": "chromium headless (playwright)",
+  "servedBase": "http://127.0.0.1:44901/assets/blender/out",
+  "observed": [
+    {
+      "materialName": "M_WoodFloor",
+      "atlas": "atlas_floor.png",
+      "decodedPx": [
+        2048,
+        2048
+      ],
+      "sampleVariance": 1280.51,
+      "distinctBuckets": 71,
+      "bytes": 2145139
+    },
+    {
+      "materialName": "M_CreamStucco",
+      "atlas": "atlas_walls.png",
+      "decodedPx": [
+        2048,
+        2048
+      ],
+      "sampleVariance": 7947.56,
+      "distinctBuckets": 160,
+      "bytes": 1974329
+    },
+    {
+      "materialName": "M_OceanSkyBackdrop",
+      "atlas": "atlas_backdrop.png",
+      "decodedPx": [
+        2048,
+        2048
+      ],
+      "sampleVariance": 13935.45,
+      "distinctBuckets": 30,
+      "bytes": 345352
+    },
+    {
+      "materialName": "M_TeakWood",
+      "atlas": "atlas_teak.png",
+      "decodedPx": [
+        2048,
+        2048
+      ],
+      "sampleVariance": 2415.77,
+      "distinctBuckets": 150,
+      "bytes": 2226374
+    },
+    {
+      "materialName": "M_ShuttersWhite",
+      "atlas": "atlas_shutters.png",
+      "decodedPx": [
+        1024,
+        1024
+      ],
+      "sampleVariance": 5433.39,
+      "distinctBuckets": 126,
+      "bytes": 156270
+    }
+  ]
+}

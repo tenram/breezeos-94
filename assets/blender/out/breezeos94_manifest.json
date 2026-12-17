@@ -1,0 +1,117 @@
+{
+  "project": "BreezeOS-94",
+  "phase": "Phase 1 - Asset Authoring",
+  "title": "Caribbean Home-Office Hero Scene",
+  "blender_target": "4.5.9",
+  "compatibility": [
+    "Cycles",
+    "BLENDER_EEVEE_NEXT",
+    "glTF 2.0",
+    "USD"
+  ],
+  "scene_metrics": {
+    "unit": "meters",
+    "desk_surface_z": 0.74,
+    "room_bounding_box": [
+      -2.5,
+      2.5,
+      -2.5,
+      2.5,
+      0.0,
+      3.2
+    ]
+  },
+  "anchors": [
+    "ANCHOR_ROOM",
+    "ANCHOR_TEAK_DESK",
+    "ANCHOR_OFFICE_CHAIR",
+    "ANCHOR_CRT_MONITOR",
+    "ANCHOR_486_TOWER",
+    "ANCHOR_KEYBOARD",
+    "ANCHOR_TRACKBALL",
+    "ANCHOR_DOT_MATRIX_PRINTER",
+    "ANCHOR_SET_DRESSING"
+  ],
+  "collections": [
+    "01_Architecture",
+    "02_Furniture",
+    "03_Computer_Hardware",
+    "04_Set_Dressing",
+    "05_Lighting_Cameras"
+  ],
+  "camera_rigs": {
+    "default_active": "CAM_OVERVIEW",
+    "poses": {
+      "CAM_OVERVIEW": {
+        "lens_mm": 32.0,
+        "location": [
+          -1.45,
+          -1.85,
+          1.55
+        ],
+        "target": [
+          -0.02,
+          0.12,
+          0.88
+        ],
+        "intent": "Full home-office hero vista with louvered window & ocean exterior"
+      },
+      "CAM_CRT_FOCUS": {
+        "lens_mm": 58.0,
+        "location": [
+          -0.28,
+          -0.72,
+          1.12
+        ],
+        "target": [
+          -0.08,
+          0.12,
+          0.98
+        ],
+        "intent": "Hero macro perspective of convex CRT tube, recessed bezel, and keyboard"
+      }
+    }
+  },
+  "lighting_setup": {
+    "sun_energy": 5.8,
+    "sun_color_rgb": [
+      1.0,
+      0.92,
+      0.82
+    ],
+    "fill_energy": 75.0,
+    "ambient_energy": 22.0,
+    "contact_shadows": true,
+    "time_of_day": "15:30 Caribbean Afternoon Daylight"
+  },
+  "hardware_specifications": {
+    "workstation": "486 DX2-66 Mid-Tower (5.25\" floppy, 3.5\" floppy, 2X CD-ROM, Turbo button, 7-Segment display)",
+    "monitor": "14-Inch SVGA Putty Beige CRT (Convex curved tube, recessed bezel, analog degauss/contrast/brightness dials)",
+    "printer": "24-Pin Desktop Dot-Matrix Printer (Platen roller, advance knob, continuous green-bar tractor paper)",
+    "input": [
+      "101-Key Mechanical AT Keyboard with coiled cable",
+      "Stationary Ergonomic Trackball with candy-apple marble red ball"
+    ]
+  },
+  "procedural_materials": [
+    "M_RetroBeige",
+    "M_CRTScreen",
+    "M_DarkPlastic",
+    "M_TeakWood",
+    "M_WoodFloor",
+    "M_CreamStucco",
+    "M_ShuttersWhite",
+    "M_OceanSkyBackdrop",
+    "M_TrackballRed",
+    "M_PrinterPaper",
+    "M_MetalChassis",
+    "M_LED_Green",
+    "M_LED_Amber",
+    "M_BookDOS",
+    "M_BookCode",
+    "M_BookAlmanac",
+    "M_CassettePlastic",
+    "M_CeramicMug"
+  ],
+  "export_ready": true
+}

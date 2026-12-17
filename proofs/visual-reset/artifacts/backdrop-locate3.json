@@ -1,0 +1,39 @@
+{
+  "info": {
+    "found": true,
+    "matType": "MeshBasicMaterial",
+    "matName": "",
+    "color": "ffffff",
+    "map": "map(1620x1080 src=http://127.0.0.1:5249/textures/caribbean_beach.jpg)",
+    "uv": {
+      "count": 24,
+      "sample": [
+        0,
+        0
+      ]
+    },
+    "normal": 24,
+    "posCount": 24,
+    "visible": true
+  },
+  "wallsHidden": {
+    "n": 849,
+    "box": [
+      673,
+      359,
+      764,
+      395
+    ],
+    "frac": 0.0007
+  },
+  "aperture": {
+    "n": 849,
+    "box": [
+      673,
+      359,
+      764,
+      395
+    ],
+    "frac": 0.0007
+  }
+}

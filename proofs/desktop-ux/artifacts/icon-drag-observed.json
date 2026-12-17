@@ -1,0 +1,162 @@
+{
+  "viewport": "1440x900",
+  "results": [
+    {
+      "id": "S1",
+      "name": "all icons fully inside usable viewport (bottom<=864)",
+      "passed": false,
+      "measured": {
+        "beszel": {
+          "x": 16,
+          "y": 16,
+          "right": 96,
+          "bottom": 135,
+          "w": 80,
+          "h": 119
+        },
+        "compass": {
+          "x": 16,
+          "y": 173,
+          "right": 96,
+          "bottom": 278.25,
+          "w": 80,
+          "h": 105.25
+        },
+        "copyparty": {
+          "x": 16,
+          "y": 330,
+          "right": 96,
+          "bottom": 449,
+          "w": 80,
+          "h": 119
+        },
+        "immich": {
+          "x": 16,
+          "y": 486,
+          "right": 96,
+          "bottom": 605,
+          "w": 80,
+          "h": 119
+        },
+        "munder": {
+          "x": 16,
+          "y": 643,
+          "right": 96,
+          "bottom": 789.5,
+          "w": 80,
+          "h": 146.5
+        },
+        "studio": {
+          "x": 16,
+          "y": 728,
+          "right": 96,
+          "bottom": 874.5,
+          "w": 80,
+          "h": 146.5
+        },
+        "terminal": {
+          "x": 120,
+          "y": 16,
+          "right": 200,
+          "bottom": 135,
+          "w": 80,
+          "h": 119
+        },
+        "winamp": {
+          "x": 120,
+          "y": 173,
+          "right": 200,
+          "bottom": 250.75,
+          "w": 80,
+          "h": 77.75
+        }
+      }
+    },
+    {
+      "id": "S2",
+      "name": "single-click selects; double-click opens",
+      "passed": true,
+      "measured": {
+        "selected": true,
+        "winCountBefore": 1,
+        "winCountAfterClick": 1,
+        "winCountAfterDbl": 2
+      }
+    },
+    {
+      "id": "S3",
+      "name": "drag moves icon and clamps into viewport",
+      "passed": false,
+      "measured": {
+        "stClamped": {
+          "x": 1360,
+          "y": 728,
+          "right": 1440,
+          "bottom": 874.5,
+          "w": 80,
+          "h": 146.5
+        },
+        "imMoved": {
+          "x": 96,
+          "y": 546,
+          "right": 176,
+          "bottom": 665,
+          "w": 80,
+          "h": 119
+        }
+      }
+    },
+    {
+      "id": "S4",
+      "name": "dragged icon position persists across reload",
+      "passed": true,
+      "measured": {
+        "immichPosBefore": {
+          "x": 96,
+          "y": 546
+        },
+        "immichPosAfter": {
+          "x": 96,
+          "y": 546,
+          "right": 176,
+          "bottom": 665,
+          "w": 80,
+          "h": 119
+        }
+      }
+    },
+    {
+      "id": "S5",
+      "name": "BREEZE 94 label fully inside 32px rail",
+      "passed": true,
+      "measured": {
+        "rail": {
+          "x": 8,
+          "y": 425.5,
+          "right": 40,
+          "bottom": 856,
+          "w": 32,
+          "h": 430.5
+        },
+        "label": {
+          "x": 14,
+          "y": 593.953125,
+          "right": 34,
+          "bottom": 687.53125,
+          "w": 20,
+          "h": 93.578125,
+          "text": "BREEZE '94"
+        }
+      }
+    },
+    {
+      "id": "S6",
+      "name": "zero page errors",
+      "passed": true,
+      "measured": {
+        "pageErrors": []
+      }
+    }
+  ],
+  "screenshot": "/home/brainiac/projects/breezeos-94/proofs/desktop-ux/artifacts/icon-drag-1440x900.png"
+}

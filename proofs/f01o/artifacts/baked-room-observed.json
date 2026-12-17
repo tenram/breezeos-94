@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "observedAt": "2026-10-17T19:27:27.688Z",
+  "origin": "http://127.0.0.1:5234/",
+  "checks": [
+    {
+      "id": "R4",
+      "name": "CRT lit-live slot stays real (not replaced by the baked-room layer)",
+      "passed": true,
+      "measured": "locator=render_crt_focus.png"
+    },
+    {
+      "id": "R1",
+      "name": "back-wall surface reports real with atlas_walls.png",
+      "passed": true,
+      "measured": "locator=atlas_walls.png"
+    },
+    {
+      "id": "R2",
+      "name": "floor surface reports real with atlas_floor.png",
+      "passed": true,
+      "measured": "locator=atlas_floor.png"
+    },
+    {
+      "id": "R3",
+      "name": "live wall mesh uses unlit baked material with the real atlas_walls.png texture",
+      "passed": true,
+      "measured": "basic=true toneMapped=false src=http://127.0.0.1:5234/assets/blender/out/atlas_walls.png"
+    },
+    {
+      "id": "R5",
+      "name": "zero page errors while baked surfaces load",
+      "passed": true,
+      "measured": "none"
+    }
+  ],
+  "bakedRoomSurfaces": {
+    "room-back-wall": {
+      "slotId": "room-back-wall",
+      "state": "real",
+      "locator": "atlas_walls.png"
+    },
+    "room-floor": {
+      "slotId": "room-floor",
+      "state": "real",
+      "locator": "atlas_floor.png"
+    }
+  },
+  "liveSceneObservation": {
+    "found": true,
+    "isMeshBasicMaterial": true,
+    "toneMapped": false,
+    "mapSrc": "http://127.0.0.1:5234/assets/blender/out/atlas_walls.png"
+  },
+  "uvFidelityNote": "atlas maps through the surface TEXCOORD_0 UV attribute; not a Blender lightmap pixel reprojection; no glTF/UV fabrication; artisticApproval: false"
+}

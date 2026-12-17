@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "observedAt": "2026-11-12T19:01:45.061Z",
+  "origin": "http://127.0.0.1:5242/",
+  "glbPath": "/assets/blender/out/breezeos94_phase1.glb",
+  "checks": [
+    {
+      "id": "S2",
+      "name": "loader verdict is ready with the real GLB URL and 242 meshes",
+      "passed": true,
+      "measured": "state=ready meshCount=242 url=/assets/blender/out/breezeos94_phase1.glb"
+    },
+    {
+      "id": "S1",
+      "name": "GLB request /assets/blender/out/breezeos94_phase1.glb answers HTTP 200",
+      "passed": true,
+      "measured": "status=200 type=fetch"
+    },
+    {
+      "id": "S3",
+      "name": "imported scene is mounted in the live scene (242 meshes, floor/desk/CRT present)",
+      "passed": true,
+      "measured": "rootFound=true meshCount=242 present=ANCHOR_ROOM,Backdrop_OceanSky,Floor_Hardwood,Desk_Top,ANCHOR_CRT_MONITOR,CRT_Case_Main"
+    },
+    {
+      "id": "S4",
+      "name": "zero page errors while the GLB loads and mounts",
+      "passed": true,
+      "measured": "none"
+    }
+  ],
+  "loaderVerdict": {
+    "state": "ready",
+    "url": "/assets/blender/out/breezeos94_phase1.glb",
+    "meshCount": 242
+  },
+  "liveSceneObservation": {
+    "rootFound": true,
+    "meshCount": 242,
+    "hasFloor": true,
+    "hasDesk": true,
+    "hasCrt": true,
+    "presentNames": [
+      "ANCHOR_ROOM",
+      "Backdrop_OceanSky",
+      "Floor_Hardwood",
+      "Desk_Top",
+      "ANCHOR_CRT_MONITOR",
+      "CRT_Case_Main"
+    ]
+  },
+  "pageErrors": [],
+  "honestyNote": "'ready' means the served GLB answered 200 and the real scene object is present in the live render tree; artisticApproval: false"
+}

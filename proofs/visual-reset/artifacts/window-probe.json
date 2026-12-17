@@ -1,0 +1,189 @@
+{
+  "projection": {
+    "Backdrop_OceanSky": {
+      "minX": -3664,
+      "minY": -2096,
+      "maxX": 2078,
+      "maxY": 1268,
+      "allVisible": false
+    },
+    "Window_Casing_Left": {
+      "minX": -59903,
+      "minY": -39426,
+      "maxX": 30719,
+      "maxY": 20639,
+      "allVisible": false
+    },
+    "Window_Casing_Right": {
+      "minX": -2436,
+      "minY": -1015,
+      "maxX": -1043,
+      "maxY": 942,
+      "allVisible": true
+    },
+    "Window_Casing_Top": {
+      "minX": -2312,
+      "minY": -1077,
+      "maxX": 20713,
+      "maxY": 14007,
+      "allVisible": false
+    },
+    "Window_Casing_Bottom": {
+      "minX": -12127,
+      "minY": 786,
+      "maxX": -963,
+      "maxY": 8767,
+      "allVisible": true
+    },
+    "Window_Mullion_Center": {
+      "minX": -5231,
+      "minY": -2493,
+      "maxX": -1519,
+      "maxY": 1552,
+      "allVisible": true
+    },
+    "Wall_Left_Lower": {
+      "minX": -864,
+      "minY": -4080,
+      "maxX": 1246,
+      "maxY": 972,
+      "allVisible": false
+    },
+    "Wall_Left_Upper": {
+      "minX": -1492,
+      "minY": -1423,
+      "maxX": 991,
+      "maxY": 1789,
+      "allVisible": false
+    },
+    "Wall_Left_NorthPillar": {
+      "minX": -2378,
+      "minY": -1232,
+      "maxX": -735,
+      "maxY": 1039,
+      "allVisible": true
+    },
+    "Wall_Left_SouthPillar": {
+      "minX": -5002,
+      "minY": -1512,
+      "maxX": 24722,
+      "maxY": 18860,
+      "allVisible": false
+    },
+    "Wall_Back_Stucco": {
+      "minX": -1908,
+      "minY": -1610,
+      "maxX": 1177,
+      "maxY": 1045,
+      "allVisible": true
+    },
+    "CRT_Case_Main": {
+      "minX": 517,
+      "minY": 265,
+      "maxX": 804,
+      "maxY": 511,
+      "allVisible": true
+    },
+    "Desk_Top": {
+      "minX": 208,
+      "minY": 400,
+      "maxX": 1173,
+      "maxY": 710,
+      "allVisible": true
+    },
+    "Floor_Hardwood": {
+      "minX": -767,
+      "minY": -3426,
+      "maxX": 3135,
+      "maxY": 1160,
+      "allVisible": false
+    }
+  },
+  "analysis": {
+    "Backdrop_OceanSky": {
+      "buckets": 847,
+      "meanRgb": 144,
+      "blueFrac": 0.14,
+      "px": 324000
+    },
+    "Window_Casing_Left": {
+      "buckets": 847,
+      "meanRgb": 144,
+      "blueFrac": 0.14,
+      "px": 324000
+    },
+    "Window_Casing_Right": {
+      "buckets": 0,
+      "meanRgb": null,
+      "blueFrac": null,
+      "px": 0
+    },
+    "Window_Casing_Top": {
+      "buckets": 847,
+      "meanRgb": 144,
+      "blueFrac": 0.14,
+      "px": 324000
+    },
+    "Window_Casing_Bottom": {
+      "buckets": 0,
+      "meanRgb": null,
+      "blueFrac": null,
+      "px": 0
+    },
+    "Window_Mullion_Center": {
+      "buckets": 0,
+      "meanRgb": null,
+      "blueFrac": null,
+      "px": 0
+    },
+    "Wall_Left_Lower": {
+      "buckets": 827,
+      "meanRgb": 136,
+      "blueFrac": 0.061,
+      "px": 280350
+    },
+    "Wall_Left_Upper": {
+      "buckets": 783,
+      "meanRgb": 132,
+      "blueFrac": 0.006,
+      "px": 223200
+    },
+    "Wall_Left_NorthPillar": {
+      "buckets": 0,
+      "meanRgb": null,
+      "blueFrac": null,
+      "px": 0
+    },
+    "Wall_Left_SouthPillar": {
+      "buckets": 847,
+      "meanRgb": 144,
+      "blueFrac": 0.14,
+      "px": 324000
+    },
+    "Wall_Back_Stucco": {
+      "buckets": 815,
+      "meanRgb": 133,
+      "blueFrac": 0.03,
+      "px": 265050
+    },
+    "CRT_Case_Main": {
+      "buckets": 263,
+      "meanRgb": 129,
+      "blueFrac": 0,
+      "px": 17712
+    },
+    "Desk_Top": {
+      "buckets": 524,
+      "meanRgb": 122,
+      "blueFrac": 0.019,
+      "px": 74865
+    },
+    "Floor_Hardwood": {
+      "buckets": 847,
+      "meanRgb": 144,
+      "blueFrac": 0.14,
+      "px": 324000
+    }
+  },
+  "pageErrors": []
+}

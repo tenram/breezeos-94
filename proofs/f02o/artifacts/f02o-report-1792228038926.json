@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "target": "http://127.0.0.1:5173",
+    "chromium": "/home/brainiac/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome",
+    "completedAt": "2026-10-17T09:07:18.925Z",
+    "elapsedMs": 37094,
+    "budgetMs": 150000
+  },
+  "viewports": [
+    {
+      "viewport": "1440x900",
+      "mode": "flight + registered planar surface",
+      "verdict": "PASS",
+      "evidence": "deviation=0deg (tol 0.05); pointer surface 1024x768 full-viewport=false; frame 1024x768 (logical 1024x768 ok=true); targets 7/5; inputs 1; pageErrors=0",
+      "screenshot": "/home/brainiac/projects/breezeos-94/proofs/f02o/artifacts/f02o-1440x900-focused.png"
+    },
+    {
+      "viewport": "768x1024",
+      "mode": "flight + registered planar surface",
+      "verdict": "PASS",
+      "evidence": "deviation=0deg (tol 0.05); pointer surface 1024x768 full-viewport=false; frame 1024x768 (logical 1024x768 ok=true); targets 7/5; inputs 1; touch target 44px (min 44px ok=true); pageErrors=0",
+      "screenshot": "/home/brainiac/projects/breezeos-94/proofs/f02o/artifacts/f02o-768x1024-focused.png"
+    },
+    {
+      "viewport": "375x812",
+      "mode": "direct desktop (clearly identified fallback)",
+      "verdict": "PASS",
+      "evidence": "mode=direct desktop (clearly identified fallback); overlay=false desktop=true",
+      "screenshot": "/home/brainiac/projects/breezeos-94/proofs/f02o/artifacts/f02o-375x812-direct-desktop.png"
+    }
+  ],
+  "categories": [
+    {
+      "unit": "pointer/keyboard ownership",
+      "verdict": "PASS",
+      "evidence": "ownership FSM operates and pointer dispatch lands on the registered planar surface",
+      "refs": [
+        "R02 s12.4, s12.6",
+        "A05 s5"
+      ],
+      "subitems": [
+        "hover on CRT does not transfer ownership: PASS",
+        "deliberate activation on the plane transfers ownership: PASS",
+        "room camera inert while surface owns pointer: PASS",
+        "pointer dispatch on a registered planar surface: PASS"
+      ]
+    },
+    {
+      "unit": "Enter/Escape",
+      "verdict": "PASS",
+      "evidence": "Enter commits to desktop: true; ESC closes overlay=true and returns to overview cam=[0.25,1.16,0.75]",
+      "refs": [
+        "A05 s5",
+        "A05 s7.1"
+      ],
+      "subitems": [
+        "Enter/Space commit: PASS",
+        "ESC return: PASS"
+      ]
+    },
+    {
+      "unit": "reduced-motion",
+      "verdict": "PASS",
+      "evidence": "overlay=0 direct-desktop=true no-flight=true pageErrors=0",
+      "refs": [
+        "A05 s8 Mode A",
+        "R02 s12.14"
+      ],
+      "subitems": [
+        "instant cut, no camera flight: PASS",
+        "direct desktop shown: PASS"
+      ]
+    },
+    {
+      "unit": "fallback",
+      "verdict": "PASS",
+      "evidence": "narrow 375x812 direct desktop: true; reduced-motion direct desktop: true",
+      "refs": [
+        "R02 s12.14",
+        "A05 s8"
+      ],
+      "subitems": [
+        "narrow viewport (375x812) -> direct desktop: PASS",
+        "reduced-motion -> direct desktop: PASS",
+        "gate note: user approval of the reference-desktop fallback is a pending planning decision (Master-Plan F02O), not a browser observation"
+      ]
+    }
+  ]
+}

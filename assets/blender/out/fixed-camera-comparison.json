@@ -1,0 +1,183 @@
+{
+  "contract": "Contract-Specification.md R02 s13 Fixed-camera comparison",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "dpr": 1
+  },
+  "camera": {
+    "name": "CAM_OVERVIEW",
+    "position": [
+      -1.4500000476837158,
+      -1.850000023841858,
+      1.5499999523162842
+    ],
+    "target": [
+      -0.02,
+      0.12,
+      0.88
+    ],
+    "lens_mm": 32
+  },
+  "assetVersion": "Phase 1 procedural scene (breezeos94_phase1_scene.py)",
+  "exportSet": "breezeos94_production_bake.blend",
+  "colorPath": "sRGB",
+  "postProcessing": false,
+  "sceneState": "fixed daylight bake",
+  "bakeMethod": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "bakeType": "COMBINED",
+    "bakeSamples": 32,
+    "renderSamples": 48,
+    "viewTransform": "Standard",
+    "atlasResolution": {
+      "floor": "2048x2048",
+      "walls": "2048x2048",
+      "backdrop": "2048x2048",
+      "teak": "2048x2048",
+      "shutters": "1024x1024"
+    }
+  },
+  "sampleRegions": [
+    {
+      "name": "interior",
+      "metric": "interior",
+      "bounds": [
+        974,
+        602,
+        1022,
+        650
+      ],
+      "worldPoint": [
+        0,
+        0.05,
+        0.76
+      ],
+      "interiorThreshold": 12,
+      "measuredDelta": [
+        1.25,
+        1.44,
+        1.82
+      ],
+      "maxDelta": 1.82,
+      "status": "PASS"
+    },
+    {
+      "name": "edge",
+      "metric": "edge",
+      "bounds": [
+        1136,
+        670,
+        1184,
+        718
+      ],
+      "worldPoint": [
+        0,
+        -0.3,
+        0.76
+      ],
+      "interiorThreshold": 40,
+      "measuredDelta": [
+        6.38,
+        9.64,
+        12.26
+      ],
+      "maxDelta": 12.26,
+      "status": "PASS"
+    },
+    {
+      "name": "shadow-contact",
+      "metric": "interior",
+      "bounds": [
+        935,
+        1020,
+        983,
+        1068
+      ],
+      "worldPoint": [
+        0,
+        0.15,
+        0.015
+      ],
+      "interiorThreshold": 25,
+      "measuredDelta": [
+        0.31,
+        0.37,
+        0.45
+      ],
+      "maxDelta": 0.45,
+      "status": "PASS"
+    },
+    {
+      "name": "highlight",
+      "metric": "interior",
+      "bounds": [
+        1435,
+        1004,
+        1483,
+        1052
+      ],
+      "worldPoint": [
+        0.7,
+        -0.3,
+        0.015
+      ],
+      "interiorThreshold": 12,
+      "measuredDelta": [
+        0.13,
+        0.27,
+        0.08
+      ],
+      "maxDelta": 0.27,
+      "status": "PASS"
+    },
+    {
+      "name": "neutral-gray",
+      "metric": "interior",
+      "bounds": [
+        628,
+        17,
+        676,
+        65
+      ],
+      "worldPoint": [
+        0,
+        1.1,
+        1.6
+      ],
+      "interiorThreshold": 12,
+      "measuredDelta": [
+        6.38,
+        5.28,
+        3.1
+      ],
+      "maxDelta": 6.38,
+      "status": "PASS"
+    }
+  ],
+  "bindingThresholds": {
+    "interior": 12,
+    "edge": 40,
+    "shadowContact": 25,
+    "highlight": 12,
+    "neutralGray": 12
+  },
+  "browserLoaderComparison": {
+    "status": "PASS",
+    "reason": "real served baked atlas loaded and observed in a real browser (chromium) through the loader path",
+    "observed": {
+      "atlas": "atlas_floor.png",
+      "decodedPx": [
+        2048,
+        2048
+      ],
+      "servedUrl": "http://127.0.0.1:44901/assets/blender/out/atlas_floor.png",
+      "sampleVariance": 1280.51
+    },
+    "evidenceFile": "proofs/f01o/artifacts/browser-baked-atlas-observed.json",
+    "observedAt": "2026-11-07T14:26:52.012Z"
+  },
+  "artisticApproval": false,
+  "note": "Machine-measured lit-vs-baked deltas only. Visual composition approval is a separate human lane."
+}

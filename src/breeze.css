@@ -1,0 +1,713 @@
+/* BreezeOS-94 V03 Desktop Visual Language
+   Presentation layer for the shared shell chrome. Loaded after index.css
+   (Tailwind utilities) so these declarative chrome rules win on ties.
+   References: visual-spec/v03/V03-Desktop-Visual-Language.md. */
+
+:root {
+  /* Chassis & structural shell (V03 section 2.1) */
+  --breeze-shell-base: #d4d0c8;
+  --breeze-shell-warm: #e8e2d2;
+  --breeze-shell-light: #ffffff;
+  --breeze-shell-shadow-soft: #a09c94;
+  --breeze-shell-shadow-deep: #403c36;
+  --breeze-shell-black: #000000;
+
+  /* Titlebars & window framing */
+  --breeze-title-active-left: #008080;
+  --breeze-title-active-right: #1a9e96;
+  --breeze-title-active-text: #ffffff;
+  --breeze-title-idle-left: #808488;
+  --breeze-title-idle-right: #a0a4a8;
+  --breeze-title-idle-text: #d4d0c8;
+
+  /* Viewport interiors & data wells */
+  --breeze-well-bg: #ffffff;
+  --breeze-well-dim: #ece9d8;
+  --breeze-well-dark: #121614;
+  --breeze-well-text: #000000;
+  --breeze-well-text-dim: #606460;
+
+  /* Service accents */
+  --breeze-accent-teal: #008080;
+  --breeze-accent-seafoam: #66cdaa;
+  --breeze-accent-hibiscus: #c0392b;
+  --breeze-accent-amber: #d9822b;
+  --breeze-accent-palm: #2e7d32;
+  --breeze-accent-phosphor: #33ff33;
+  --breeze-accent-amber-crt: #ffb000;
+
+  /* Simulation guardrails (V03 section 8) */
+  --breeze-fixture-bg: #ffeaa7;
+  --breeze-fixture-border: #d6a31e;
+  --breeze-fixture-text: #5c4300;
+}
+
+/* Bitmap-density text rendering (V03 section 3.2). */
+.breeze-desktop,
+.breeze-window {
+  font-family: 'MS Sans Serif', 'W95FA', 'Tahoma', 'Geneva', sans-serif;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  text-rendering: pixelated;
+  letter-spacing: 0;
+}
+
+/* ---- Window chassis & chrome (V03 sections 2.2, 5.1, 12.1) ---- */
+
+.breeze-window {
+  position: absolute;
+  background-color: var(--breeze-shell-base);
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-light),
+    inset -1px -1px 0 var(--breeze-shell-shadow-deep),
+    inset 2px 2px 0 var(--breeze-shell-warm),
+    inset -2px -2px 0 var(--breeze-shell-shadow-soft);
+  border: 1px solid var(--breeze-shell-black);
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.breeze-titlebar {
+  flex: 0 0 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 2px 0 3px;
+  background: linear-gradient(90deg, var(--breeze-title-active-left), var(--breeze-title-active-right));
+  color: var(--breeze-title-active-text);
+  cursor: move;
+  touch-action: none;
+  white-space: nowrap;
+  user-select: none;
+}
+.breeze-window.inactive .breeze-titlebar {
+  background: var(--breeze-title-idle-left);
+}
+.breeze-window.inactive .breeze-titlebar-text {
+  color: var(--breeze-title-idle-text);
+}
+.breeze-window.inactive .breeze-statusbar {
+  opacity: 0.5;
+}
+
+.breeze-titlebar-text {
+  font-size: 11px;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.breeze-titlebar-controls {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.breeze-window-control {
+  width: 15px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--breeze-shell-base);
+  color: var(--breeze-shell-black);
+  font-size: 9px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-light),
+    inset -1px -1px 0 var(--breeze-shell-shadow-deep),
+    inset 2px 2px 0 var(--breeze-shell-warm),
+    inset -2px -2px 0 var(--breeze-shell-shadow-soft);
+  padding: 0 2px;
+}
+.breeze-window-control:hover {
+  background: var(--breeze-shell-warm);
+}
+.breeze-window-control-close:hover {
+  background: var(--breeze-accent-hibiscus);
+  color: #ffffff;
+}
+.breeze-window-control:active {
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-shadow-deep),
+    inset -1px -1px 0 var(--breeze-shell-light),
+    inset 2px 2px 0 var(--breeze-shell-black),
+    inset -2px -2px 0 var(--breeze-shell-warm);
+}
+
+.breeze-menustrip {
+  flex: 0 0 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 2px;
+  font-size: 11px;
+}
+.breeze-menubutton {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-family: inherit;
+  color: var(--breeze-well-text);
+  cursor: pointer;
+}
+.breeze-menubutton:hover {
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-light),
+    inset -1px -1px 0 var(--breeze-shell-shadow-deep);
+}
+.breeze-menubutton:active {
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-shadow-deep),
+    inset -1px -1px 0 var(--breeze-shell-light);
+}
+
+.breeze-well {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: var(--breeze-well-dark);
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-shadow-deep),
+    inset -1px -1px 0 var(--breeze-shell-light),
+    inset 2px 2px 0 var(--breeze-shell-black),
+    inset -2px -2px 0 var(--breeze-shell-warm);
+  border: none;
+  overflow: hidden;
+}
+
+.breeze-statusbar {
+  flex: 0 0 19px;
+  height: 19px;
+  display: flex;
+  gap: 3px;
+  padding: 2px;
+  font-size: 10px;
+}
+.breeze-status-segment {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 6px;
+  background: var(--breeze-shell-warm);
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-shadow-deep),
+    inset -1px -1px 0 var(--breeze-shell-light);
+}
+.breeze-status-segment.fixture {
+  background: var(--breeze-fixture-bg);
+  color: var(--breeze-fixture-text);
+}
+
+.breeze-resize-grip {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  background-image:
+    linear-gradient(135deg, transparent 0 40%, var(--breeze-shell-light) 40% 46%, transparent 46% 58%, var(--breeze-shell-light) 58% 64%, transparent 64% 76%, var(--breeze-shell-light) 76% 82%, transparent 82% 100%),
+    linear-gradient(135deg, transparent 0 34%, var(--breeze-shell-shadow-deep) 34% 40%, transparent 40% 52%, var(--breeze-shell-shadow-deep) 52% 58%, transparent 58% 70%, var(--breeze-shell-shadow-deep) 70% 76%, var(--breeze-shell-shadow-deep) 76% 100%);
+}
+
+/* ---- Desktop surface & shelf (V03 section 5.2) ---- */
+
+.breeze-taskbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 4px;
+  background: var(--breeze-shell-base);
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-light),
+    inset -1px -1px 0 var(--breeze-shell-shadow-deep),
+    inset 2px 2px 0 var(--breeze-shell-warm),
+    inset -2px -2px 0 var(--breeze-shell-shadow-soft);
+  user-select: none;
+}
+.breeze-taskbar-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.breeze-start-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  font-weight: bold;
+  font-size: 11px;
+  background: var(--breeze-shell-base);
+  color: var(--breeze-shell-black);
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-light),
+    inset -1px -1px 0 var(--breeze-shell-shadow-deep),
+    inset 2px 2px 0 var(--breeze-shell-warm),
+    inset -2px -2px 0 var(--breeze-shell-shadow-soft);
+}
+.breeze-start-button.open {
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-shadow-deep),
+    inset -1px -1px 0 var(--breeze-shell-light),
+    inset 2px 2px 0 var(--breeze-shell-black),
+    inset -2px -2px 0 var(--breeze-shell-warm);
+  background-image: repeating-conic-gradient(var(--breeze-shell-warm) 0% 25%, var(--breeze-shell-base) 0% 50%);
+  background-size: 2px 2px;
+}
+
+.breeze-taskbar-running {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  overflow: hidden;
+}
+.breeze-task-tab {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 60px;
+  max-width: 140px;
+  padding: 3px 8px;
+  font-size: 11px;
+  background: var(--breeze-shell-base);
+  color: var(--breeze-shell-black);
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-light),
+    inset -1px -1px 0 var(--breeze-shell-shadow-deep),
+    inset 2px 2px 0 var(--breeze-shell-warm),
+    inset -2px -2px 0 var(--breeze-shell-shadow-soft);
+}
+.breeze-task-tab.active {
+  font-weight: bold;
+  background-color: var(--breeze-shell-warm);
+  background-image: repeating-conic-gradient(var(--breeze-shell-warm) 0% 25%, var(--breeze-shell-base) 0% 50%);
+  background-size: 2px 2px;
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-shadow-deep),
+    inset -1px -1px 0 var(--breeze-shell-light),
+    inset 2px 2px 0 var(--breeze-shell-black),
+    inset -2px -2px 0 var(--breeze-shell-warm);
+}
+
+.breeze-tray {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+  background: var(--breeze-shell-base);
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-shadow-deep),
+    inset -1px -1px 0 var(--breeze-shell-light);
+}
+.breeze-tray-icon-button {
+  cursor: pointer;
+  color: var(--breeze-well-text);
+}
+
+/* Unobtrusive shell-level prototype/fixture status in the system tray. */
+.breeze-tray-status {
+  font-family: 'Small Fonts', 'MS Sans Serif', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  color: var(--breeze-well-text-dim);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Raised outset pop-out panel: start menu and small dialogs. */
+.breeze-popout {
+  background: var(--breeze-shell-base);
+  border: 1px solid var(--breeze-shell-black);
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-light),
+    inset -1px -1px 0 var(--breeze-shell-shadow-deep),
+    inset 2px 2px 0 var(--breeze-shell-warm),
+    inset -2px -2px 0 var(--breeze-shell-shadow-soft);
+  padding: 3px;
+}
+.breeze-popout-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--breeze-well-text);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+.breeze-popout-item:hover {
+  background: var(--breeze-accent-teal);
+  color: var(--breeze-title-active-text);
+}
+
+/* ---- O04/O05 CRT-focus planar surface (Contract-Specification.md section 12) ---- */
+
+/* Full-viewport pointer shield: while the surface owns the pointer, room
+   controls below receive no input and plane pointer movement never moves the
+   room camera (R02 s12.6). Clicks on the backdrop outside the interactive
+   plane return ownership to the room (R02 s12.5). */
+.crt-focus-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  pointer-events: auto;
+  background: transparent;
+}
+
+/* Camera-registered planar frame: maps to the fixed 1024x768 logical viewport
+   the CRT_Planar_Surface plane re-projects to in POSE-CRT-FOCUS (A05 s4
+   TC-A05-02). Never full-viewport; the full-viewport layout is reserved for
+   the registration-failure fallback only. */
+.crt-focus-overlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1024px;
+  height: 768px;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  background: #050705;
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+}
+.crt-focus-overlay--fallback {
+  inset: 0;
+  left: auto;
+  top: auto;
+  width: auto;
+  height: auto;
+  transform: none;
+  display: grid;
+  place-items: center;
+  background: #050705;
+}
+.crt-focus-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  border: 1px solid var(--breeze-shell-black);
+  box-shadow:
+    inset 0 0 0 2px var(--breeze-shell-warm),
+    0 0 44px rgba(51, 255, 51, 0.18);
+  background: radial-gradient(ellipse at center, #0a120b 0%, #020302 100%);
+  animation: crt-power-on 480ms steps(6) both;
+}
+.crt-focus-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.35) 2px 3px),
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+@keyframes crt-power-on {
+  from {
+    filter: brightness(6);
+    opacity: 0.4;
+  }
+  to {
+    filter: brightness(1);
+    opacity: 1;
+  }
+}
+.crt-focus-bootline {
+  font-family: 'Fixedsys', 'Courier New', monospace;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--breeze-accent-phosphor);
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px rgba(51, 255, 51, 0.65);
+}
+.crt-focus-hint {
+  font-family: 'Small Fonts', 'MS Sans Serif', sans-serif;
+  font-size: 12px;
+  color: #9f9;
+  letter-spacing: 1px;
+}
+.crt-focus-hint.crt-focus-dim {
+  color: #5a5;
+}
+
+/* The focused CRT surface is an authentic boot/desktop handoff: the original
+   boot message is preserved with one ENTER DESKTOP action and RETURN TO ROOM.
+   No launcher menu, no type-to-boot prompt. */
+.crt-focus-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.crt-focus-enter,
+.crt-focus-return {
+  font-family: 'MS Sans Serif', 'W95FA', 'Tahoma', sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  min-height: 44px;
+  padding: 8px 20px;
+  cursor: pointer;
+  border: 1px solid var(--breeze-shell-black);
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-light),
+    inset -1px -1px 0 var(--breeze-shell-shadow-deep);
+}
+.crt-focus-enter {
+  background: var(--breeze-accent-teal);
+  color: var(--breeze-title-active-text);
+}
+.crt-focus-enter:hover {
+  background: #00a0a0;
+}
+.crt-focus-return {
+  background: var(--breeze-shell-base);
+  color: var(--breeze-well-text);
+}
+.crt-focus-layer button:focus-visible {
+  outline: 1px dotted var(--breeze-shell-light);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-focus-screen {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .crt-focus-bootline {
+    font-size: 14px;
+  }
+}
+
+/* Desktop icon tile (V03 section 4.1): orthogonal corners only. */
+.breeze-icon-tile {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--breeze-shell-warm);
+  border: 1px solid var(--breeze-shell-black);
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-light),
+    inset -1px -1px 0 var(--breeze-shell-shadow-deep),
+    inset 2px 2px 0 var(--breeze-shell-warm),
+    inset -2px -2px 0 var(--breeze-shell-shadow-soft);
+}
+
+/* ---- Fixture guardrail language (V03 section 8) ---- */
+
+.breeze-fixture-pill {
+  background-color: var(--breeze-fixture-bg);
+  border: 1px solid var(--breeze-fixture-border);
+  color: var(--breeze-fixture-text);
+  font-family: 'Small Fonts', 'MS Sans Serif', sans-serif;
+  font-size: 9px;
+  font-weight: bold;
+  padding: 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* D14: quiet, localized fixture note — compact badge, no full-width
+   striped banner. Keeps the hazard palette pill and short honest copy. */
+.breeze-fixture-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 2px 6px;
+  border: 1px solid var(--breeze-fixture-border);
+  background: var(--breeze-fixture-bg);
+  color: var(--breeze-fixture-text);
+  font-size: 10px;
+  user-select: none;
+}
+.breeze-fixture-copy {
+  flex: 1 1 auto;
+  min-width: 120px;
+}
+.breeze-fixture-link {
+  color: inherit;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.breeze-fixture-link:hover {
+  filter: brightness(0.7);
+}
+.breeze-synthetic-stamp {
+  align-self: flex-start;
+  font-family: 'Fixedsys', 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 0.4px;
+  padding: 1px 6px;
+  color: var(--breeze-accent-amber-crt);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px dashed var(--breeze-accent-amber);
+}
+
+/* ---- State language (V03 section 9) ---- */
+
+.breeze-window button:focus-visible,
+.breeze-menustrip button:focus-visible,
+.breeze-taskbar button:focus-visible {
+  outline: 1px dotted var(--breeze-shell-black);
+  outline-offset: -2px;
+}
+
+.breeze-window button:disabled,
+.breeze-window input:disabled,
+.breeze-taskbar button:disabled {
+  color: var(--breeze-shell-shadow-soft);
+  text-shadow: 1px 1px 0 var(--breeze-shell-light);
+  cursor: default;
+}
+
+/* Discrete-block telemetry / loading (V03 sections 7.4, 9.2). */
+.breeze-segbar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+}
+.breeze-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--breeze-shell-shadow-soft);
+  box-shadow: inset 1px 1px 0 var(--breeze-shell-shadow-deep);
+}
+.breeze-seg.seg-on {
+  background: var(--breeze-accent-palm);
+  box-shadow: inset 0 0 0 1px #1d5221;
+}
+.breeze-seg.seg-amber {
+  background: var(--breeze-accent-amber);
+  box-shadow: inset 0 0 0 1px #7a4a12;
+}
+.breeze-seg.seg-warn {
+  background: var(--breeze-accent-hibiscus);
+  box-shadow: inset 0 0 0 1px #7a2418;
+}
+
+.breeze-progress {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  padding: 2px;
+  background: var(--breeze-well-bg);
+  box-shadow:
+    inset 1px 1px 0 var(--breeze-shell-shadow-deep),
+    inset -1px -1px 0 var(--breeze-shell-light);
+}
+.breeze-progress-block {
+  width: 8px;
+  height: 8px;
+  background: var(--breeze-accent-teal);
+}
+.breeze-progress-block.off {
+  background: var(--breeze-shell-shadow-soft);
+}
+
+.breeze-stale-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--breeze-shell-shadow-soft);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.breeze-stale-banner {
+  padding: 4px 10px;
+  border: 1px solid var(--breeze-shell-black);
+  background: var(--breeze-fixture-bg);
+  color: var(--breeze-fixture-text);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+}
+
+/* ---- Responsive / narrow-screen adaptations (V03 section 10) ---- */
+
+@media (max-width: 767px) {
+  .breeze-window {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100vw !important;
+    height: calc(100dvh - 36px) !important;
+  }
+  .breeze-window .breeze-titlebar {
+    height: 22px;
+    flex-basis: 22px;
+  }
+  .breeze-titlebar-controls {
+    gap: 8px;
+  }
+  .breeze-window .breeze-titlebar-controls button:nth-of-type(-n + 2) {
+    display: none;
+  }
+  .breeze-window .breeze-titlebar-controls button:last-child {
+    width: 34px;
+    height: 20px;
+  }
+  .breeze-resize-grip {
+    display: none;
+  }
+  .breeze-menubutton {
+    min-height: 26px;
+  }
+  .breeze-taskbar {
+    padding: 4px;
+    gap: 6px;
+  }
+  .breeze-taskbar-running {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .breeze-task-tab {
+    min-height: 36px;
+    min-width: 88px;
+  }
+  .breeze-start-button {
+    min-height: 34px;
+  }
+  .breeze-icon-tile {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breeze-seg.seg-warn {
+    animation: none;
+  }
+}
